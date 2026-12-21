@@ -16,7 +16,9 @@ jobs:
       - name: Unit and integration tests
         run: npm test
       - name: Cypress E2E tests
-        run: |
-          npm run start:test &
-          node -e "const wait=async()=>{for(let i=0;i<30;i++){try{const r=await fetch('http://127.0.0');if(r.ok)process.exit(0)}catch{}await new Promise(r=>setTimeout(r,500))}process.exit(1)};wait()"
-          npm run e2e
+        uses: cypress-io/github-action@v6
+        with:
+          install: false
+          start: npm run start:test
+          wait-on: 'http://127.0.0'
+          command: npm run e2e
