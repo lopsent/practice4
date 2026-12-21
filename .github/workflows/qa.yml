@@ -16,9 +16,9 @@ jobs:
       - name: Unit and integration tests
         run: npm test
       - name: Cypress E2E tests
-        uses: cypress-io/github-action@v6
+        uses: cypress-io/github-action@v7.4.6
         with:
           install: false
           start: npm run start:test
-                 wait-on: 'http-get://127.0.0.1:3000/api/health'
+          wait-on: 'http-get://127.0.0.1:3000/api/health'
           command: npm run e2e
